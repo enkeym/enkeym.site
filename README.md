@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enkeym — Developer Portfolio
 
-## Getting Started
+Персональный сайт Fullstack-разработчика с интерактивной 3D-графикой и анимированным интерфейсом.
 
-First, run the development server:
+**[Live demo](https://enkeym-site.vercel.app)**
+
+## Возможности
+
+- Интерактивные 3D-модели и переключение сцен на React Three Fiber.
+- Анимации и адаптивные компоненты интерфейса.
+- Форма обратной связи через серверный API.
+- SEO: sitemap, метаданные и структурированные данные.
+- Анализ размера сборки и поиск неиспользуемого кода.
+
+## Стек
+
+Next.js · React · TypeScript · Three.js · React Three Fiber · Framer Motion · Docker
+
+## Архитектура
+
+- `src/app/` — страницы, layout и обработчик API обратной связи.
+- `src/components/` — интерактивные секции, 3D-сцены и UI.
+- `src/lib/` — вспомогательные функции и структурированные данные.
+- `public/` — статические ресурсы, включая GLB-модели.
+- `Dockerfile`, `docker-compose.yml`, `nginx.conf` — конфигурация развёртывания.
+
+## Локальный запуск
 
 ```bash
-npm run dev
-# or
+yarn install
+cp .env.example .env.local
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте http://localhost:3000. Для отправки сообщений настройте переменные из `.env.example`; не храните реальные токены в Git.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Проверки и сборка
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+yarn build
+yarn analyze
+yarn analyze:deadcode
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Команды описаны в `package.json`. Для локального просмотра используйте `yarn dev`, для развёртывания — конфигурацию Next.js и Docker.
