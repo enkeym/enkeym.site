@@ -1,30 +1,12 @@
 "use client"
 
-import { motion } from "framer-motion"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useState } from "react"
 import { useInView } from "react-intersection-observer"
-import ModelCanvasSwitcher from "./ModelCanvasSwitcher"
 import styles from "./services.module.css"
 
-const textVariants = {
-  initial: { x: -100, y: -100, opacity: 0 },
-  animate: {
-    x: 0,
-    y: 0,
-    opacity: 1,
-    transition: { duration: 1 }
-  }
-}
-
-const listVariants = {
-  initial: { x: -100, opacity: 0 },
-  animate: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 1, staggerChildren: 0.5 }
-  }
-}
+const ModelCanvasSwitcher = dynamic(() => import("./ModelCanvasSwitcher"), { ssr: false })
 
 type Service = {
   id: number
@@ -59,31 +41,20 @@ const Services = () => {
 
   const { ref, inView } = useInView({
     triggerOnce: true,
-    rootMargin: "-200px"
+    rootMargin: "100px 0px"
   })
 
   return (
-    <div className={styles.services} ref={ref}>
+    <div className={styles.services}>
       <div className={`${styles.sSection} ${styles.left}`}>
-        <motion.h1
-          variants={textVariants}
-          initial="initial"
-          animate={inView ? "animate" : "initial"}
-          className={styles.sTitle}
-        >
+        <h1 className={styles.sTitle}>
           Что разрабатываю?
-        </motion.h1>
+        </h1>
 
-        <motion.div
-          variants={listVariants}
-          initial="initial"
-          animate={inView ? "animate" : "initial"}
-          className={styles.serviceList}
-        >
+        <div className={styles.serviceList}>
           {services.map((service) => (
-            <motion.div
+            <div
               key={service.id}
-              variants={listVariants}
               className={`${styles.service} ${
                 currentServiceId === service.id ? styles.active : ""
               }`}
@@ -106,13 +77,13 @@ const Services = () => {
                 <h2>{service.title}</h2>
                 <h3>{service.desc}</h3>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
-      <div className={`${styles.sSection} ${styles.right}`}>
-        <ModelCanvasSwitcher id={currentServiceId} />
+      <div ref={ref} className={`${styles.sSection} ${styles.right}`}>
+        {inView && <ModelCanvasSwitcher id={currentServiceId} />}
       </div>
     </div>
   )

@@ -13,7 +13,9 @@
   width: 50%;
 }
 
-.cSection:last-child {
+.cSectionRight {
+  width: 50%;
+  min-width: 0;
   background-color: rgb(2 2 45 / 18.7%);
   border-radius: 50% 0;
   margin: 50px 0;
@@ -81,37 +83,47 @@
 @media (width <= 1024px) {
   .contact {
     gap: 30px;
+    height: auto;
+    min-height: 100svh;
+    align-items: center;
   }
 }
 
 @media (width <= 768px) {
   .contact {
     flex-direction: column;
-    margin-top: 70px;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
   }
 
   .cSection {
     width: 100%;
-    height: 100%;
-  }
-
-  .cSection:first-child {
-    height: 70%;
-  }
-
-  .cSection:last-child {
-    background-color: rgb(2 2 45 / 12%);
-    border-radius: 32px;
-    padding: var(--spacing-l) var(--spacing-m);
-    margin: var(--spacing-m) 0;
-    width: 100%;
     height: auto;
-    display: flex;
-    justify-content: center;
+  }
+
+  .input,
+  .textarea,
+  .formButton {
+    font-size: 16px;
+    min-height: 44px;
+    min-width: 0;
+  }
+
+  .textarea {
+    height: clamp(110px, 20svh, 190px);
   }
 
   .cSectionRight {
-    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    opacity: 0.24;
   }
 }
 
@@ -124,14 +136,7 @@
   }
 
   .cSection {
-    width: 100%;
-    height: 100%;
-    padding: var(--spacing-s) var(--spacing-s);
-  }
-
-  .cSection:last-child {
-    border-radius: 24px;
-    padding: var(--spacing-m);
+    padding: var(--spacing-s);
   }
 
   .foam {
@@ -151,7 +156,6 @@
 
   .input,
   .textarea {
-    font-size: var(--font-body);
     padding: var(--spacing-s);
   }
 

@@ -1,11 +1,10 @@
 "use client"
 
-import { Canvas, useThree } from "@react-three/fiber"
-import { motion } from "framer-motion"
+import { useDesktopEffects } from "../useDesktopEffects"
+import { motion, useReducedMotion } from "framer-motion"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
-import { Suspense, useEffect, useState } from "react"
 import { useInView } from "react-intersection-observer"
 import styles from "./hero.module.css"
 
@@ -13,11 +12,11 @@ const Speech = dynamic(() => import("./Speech"), { ssr: false })
 const Shape = dynamic(() => import("./Shape"), { ssr: false })
 
 const awardVariants = {
-  initial: { x: -100, opacity: 0 },
+  initial: { y: 8, opacity: 0.65 },
   animate: {
-    x: 0,
+    y: 0,
     opacity: 1,
-    transition: { duration: 1, staggerChildren: 0.2 }
+    transition: { duration: 0.45, staggerChildren: 0.04 }
   }
 }
 
@@ -31,11 +30,11 @@ const certificateVariants = {
 }
 
 const followVariants = {
-  initial: { y: -100, opacity: 0 },
+  initial: { y: -8, opacity: 0.65 },
   animate: {
     y: 0,
     opacity: 1,
-    transition: { duration: 1, staggerChildren: 0.2 }
+    transition: { duration: 0.45 }
   }
 }
 
@@ -46,29 +45,11 @@ const platforms = [
   }
 ]
 
-const InvalidateOnShape = () => {
-  const { invalidate } = useThree()
-  useEffect(() => {
-    invalidate()
-  }, [invalidate])
-  return null
-}
-
 const Hero = () => {
-  const [shapeVisible, setShapeVisible] = useState(false)
-  const [speechVisible, setSpeechVisible] = useState(false)
-
-  useEffect(() => {
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(() => setShapeVisible(true))
-      requestIdleCallback(() => setSpeechVisible(true))
-    } else {
-      setTimeout(() => {
-        setShapeVisible(true)
-        setSpeechVisible(true)
-      }, 1500)
-    }
-  }, [])
+  const desktopEffects = useDesktopEffects()
+  const { ref, inView } = useInView({ threshold: 0.01 })
+  const reducedMotion = useReducedMotion()
+  const animate = inView && !reducedMotion
 
   const { ref: awardsRef, inView: awardsInView } = useInView({
     triggerOnce: true
@@ -78,13 +59,13 @@ const Hero = () => {
   })
 
   return (
-    <div className={styles.hero}>
+    <div className={styles.hero} ref={ref}>
       {/* Левая секция */}
       <div className={`${styles.hSection} ${styles.left}`}>
         <motion.h1
-          initial={{ y: -100, opacity: 0 }}
+          initial={{ y: -8, opacity: 0.75 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.45 }}
           className={styles.hTitle}
         >
           Привет всем,
@@ -122,13 +103,13 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        <Link
+        <a
           href="#services"
           className={styles.scroll}
           aria-label="Прокрутить к услугам"
         >
           <motion.div
-            animate={{ y: [0, 5], opacity: [0, 1, 0] }}
+            animate={animate ? { y: [0, 5], opacity: [0.6, 1, 0.6] } : { y: 0, opacity: 1 }}
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
           >
             <svg width="100" height="100" viewBox="0 0 24 24" fill="none">
@@ -138,7 +119,7 @@ const Hero = () => {
                 strokeWidth="1"
               />
               <motion.path
-                animate={{ y: [0, 5] }}
+                animate={animate ? { y: [0, 5] } : { y: 0 }}
                 transition={{
                   repeat: Infinity,
                   duration: 4,
@@ -151,7 +132,7 @@ const Hero = () => {
               />
             </svg>
           </motion.div>
-        </Link>
+        </a>
       </div>
 
       {/* Правая секция */}
@@ -186,7 +167,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {speechVisible && <Speech />}
+        {desktopEffects && <Speech />}
 
         <motion.div
           ref={certificateRef}
@@ -208,14 +189,14 @@ const Hero = () => {
           ДОСТУПНОСТЬ A11Y
         </motion.div>
 
-        <Link
+        <a
           href="#contact"
           className={styles.contactLink}
           aria-label="Связаться со мной"
         >
           <motion.div
             className={styles.contactButton}
-            animate={{ rotate: [0, 360] }}
+            animate={animate ? { rotate: [0, 360] } : { rotate: 0 }}
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
           >
             <svg viewBox="0 0 200 200" width="150" height="150">
@@ -249,21 +230,12 @@ const Hero = () => {
               </svg>
             </div>
           </motion.div>
-        </Link>
+        </a>
       </div>
 
       {/* Canvas, Foam и Персонаж */}
       <div className={styles.bg}>
-        <Canvas dpr={[1, 1.5]} gl={{ powerPreference: "low-power" }}>
-          <Suspense fallback={null}>
-            {shapeVisible && (
-              <>
-                <InvalidateOnShape />
-                <Shape />
-              </>
-            )}
-          </Suspense>
-        </Canvas>
+        <Shape active={inView} />
 
         <div className={styles.foamOverlay}>
           <Image
@@ -284,8 +256,8 @@ const Hero = () => {
             alt="Главный персонаж"
             width={400}
             height={600}
-            loading="lazy"
-            fetchPriority="low"
+            loading="eager"
+            fetchPriority="high"
             className={styles.heroImage}
             sizes="(max-width: 768px) 100vw, 50vw"
           />

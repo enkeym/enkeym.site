@@ -38,7 +38,6 @@
 
 html {
   font-size: 100%;
-  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   overflow-y: scroll;
 }
@@ -65,9 +64,22 @@ body::-webkit-scrollbar {
 }
 
 section {
+  position: relative;
   height: 100vh;
-  scroll-snap-align: start;
   /* overflow: hidden; */
+}
+
+@media (width <= 1024px) {
+  section {
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 * {

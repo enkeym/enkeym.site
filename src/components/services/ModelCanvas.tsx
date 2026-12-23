@@ -4,6 +4,8 @@ import { Html, OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import { Canvas } from "@react-three/fiber"
 import type { ReactNode } from "react"
 import { Suspense } from "react"
+import { useInView } from "react-intersection-observer"
+import { useDesktopEffects } from "../useDesktopEffects"
 
 export type ModelCanvasProps = {
   children?: ReactNode
@@ -18,10 +20,13 @@ const ModelCanvas = ({
   cameraZoom = 1,
   glScale = [1, 1.5]
 }: ModelCanvasProps) => {
+  const { ref, inView } = useInView({ threshold: 0.01 })
+  const desktopEffects = useDesktopEffects()
   return (
     <Canvas
-      frameloop="demand"
-      dpr={glScale}
+      ref={ref}
+      frameloop={inView ? "always" : "never"}
+      dpr={desktopEffects ? glScale : 1}
       camera={{ fov: 35 }}
       gl={{ antialias: false, powerPreference: "default" }}
       onCreated={({ gl }) => {

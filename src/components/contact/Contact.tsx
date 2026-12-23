@@ -6,20 +6,11 @@ import { useEffect, useRef, useState } from "react"
 import { useInView } from "react-intersection-observer"
 import styles from "./contact.module.css"
 
-const listVariant = {
-  initial: { x: 100, opacity: 0 },
-  animate: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 0.5, staggerChildren: 0.2 }
-  }
-}
-
 const ContactSvg = dynamic(() => import("./ContactSvg"), { ssr: false })
 
 const Contact = () => {
   const form = useRef<HTMLFormElement | null>(null)
-  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: "-200px" })
+  const { ref, inView } = useInView({ threshold: 0.01 })
 
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState(false)
@@ -113,12 +104,10 @@ const Contact = () => {
   return (
     <div className={styles.contact} ref={ref}>
       <div className={styles.cSection}>
-        <motion.form
+        <form
+          method="post"
           ref={form}
           onSubmit={sendEmail}
-          variants={listVariant}
-          initial="initial"
-          animate={inView ? "animate" : "initial"}
           className={styles.foam}
         >
           <input
@@ -129,11 +118,11 @@ const Contact = () => {
             tabIndex={-1}
           />
 
-          <motion.h1 variants={listVariant} className={styles.cTitle}>
+          <h1 className={styles.cTitle}>
             Связаться со мной
-          </motion.h1>
+          </h1>
 
-          <motion.div variants={listVariant} className={styles.formItem}>
+          <div className={styles.formItem}>
             <label htmlFor="user_name" className={styles.label}>
               Имя
             </label>
@@ -145,9 +134,9 @@ const Contact = () => {
               className={styles.input}
               required
             />
-          </motion.div>
+          </div>
 
-          <motion.div variants={listVariant} className={styles.formItem}>
+          <div className={styles.formItem}>
             <label htmlFor="user_email" className={styles.label}>
               Почта
             </label>
@@ -159,9 +148,9 @@ const Contact = () => {
               className={styles.input}
               required
             />
-          </motion.div>
+          </div>
 
-          <motion.div variants={listVariant} className={styles.formItem}>
+          <div className={styles.formItem}>
             <label htmlFor="user_message" className={styles.label}>
               Сообщение
             </label>
@@ -174,9 +163,9 @@ const Contact = () => {
               maxLength={1000}
               required
             />
-          </motion.div>
+          </div>
 
-          <motion.div variants={listVariant} className={styles.submitRow}>
+          <div className={styles.submitRow}>
             <button
               type="submit"
               className={styles.formButton}
@@ -184,7 +173,7 @@ const Contact = () => {
             >
               {loading ? "Отправка..." : "Отправить"}
             </button>
-          </motion.div>
+          </div>
 
           {success && (
             <motion.div
@@ -205,11 +194,11 @@ const Contact = () => {
               ❌ Произошла ошибка при отправке.
             </motion.div>
           )}
-        </motion.form>
+        </form>
       </div>
 
-      <div className={styles.cSectionRight}>
-        <ContactSvg />
+      <div className={styles.cSectionRight} aria-hidden="true">
+        {inView && <ContactSvg />}
       </div>
     </div>
   )
