@@ -1,4 +1,3 @@
-// app/layout.tsx
 import { homepageJsonLd, portfolioJsonLd, websiteJsonLd } from "@/lib/jsonld"
 import { siteMetadata } from "@/lib/metadata"
 import { Inter } from "next/font/google"

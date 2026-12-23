@@ -30,7 +30,6 @@ const MugModel = dynamic<ModelProps>(() => import("./mug/MugModel"), {
   loading: () => null
 })
 
-// Пропсы свитчера
 type Props = {
   id: number
 }

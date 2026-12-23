@@ -1,45 +1,36 @@
-# Enkeym — Developer Portfolio
+# Nikita Korolev · 3D portfolio
 
-Персональный сайт Fullstack-разработчика с интерактивной 3D-графикой и анимированным интерфейсом.
+[Visit the portfolio](https://enkeym-site.vercel.app)
 
-**[Live demo](https://enkeym-site.vercel.app)**
+My personal site combines a React interface with interactive Three.js scenes. Visitors can rotate models, switch between services and send a message without leaving the page.
 
-## Возможности
+**Next.js 16 · React 19 · TypeScript · React Three Fiber · Drei · Framer Motion**
 
-- Интерактивные 3D-модели и переключение сцен на React Three Fiber.
-- Анимации и адаптивные компоненты интерфейса.
-- Форма обратной связи через серверный API.
-- SEO: sitemap, метаданные и структурированные данные.
-- Анализ размера сборки и поиск неиспользуемого кода.
+## Inside the site
 
-## Стек
+- [3D scenes](src/components/services/) share a canvas. Switching services changes the active GLB model while the viewer keeps handling drag and rotation.
+- [Section navigation](src/app/SectionScroll.tsx) handles wheel and touch input, respects reduced motion and lets form fields scroll normally.
+- [The contact form](src/components/contact/Contact.tsx) submits to a [Next.js route](src/app/api/contact/route.ts) that checks required fields and forwards messages to Telegram. Credentials stay on the server.
 
-Next.js · React · TypeScript · Three.js · React Three Fiber · Framer Motion · Docker
+## Run locally
 
-## Архитектура
+Use Node.js 20 and Yarn.
 
-- `src/app/` — страницы, layout и обработчик API обратной связи.
-- `src/components/` — интерактивные секции, 3D-сцены и UI.
-- `src/lib/` — вспомогательные функции и структурированные данные.
-- `public/` — статические ресурсы, включая GLB-модели.
-- `Dockerfile`, `docker-compose.yml`, `nginx.conf` — конфигурация развёртывания.
-
-## Локальный запуск
-
-```bash
+```sh
 yarn install
-cp .env.example .env.local
 yarn dev
 ```
 
-Откройте http://localhost:3000. Для отправки сообщений настройте переменные из `.env.example`; не храните реальные токены в Git.
+Open [localhost:3000](http://localhost:3000). The 3D scenes work without credentials. To enable contact delivery, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env.local` and restart the server.
 
-## Проверки и сборка
+## Check the build
 
-```bash
-yarn build
-yarn analyze
-yarn analyze:deadcode
-```
+| Command | Purpose |
+| --- | --- |
+| `yarn build` | Build the Next.js application and generate the sitemap. |
+| `yarn analyze` | Inspect the bundle size. |
+| `yarn analyze:deadcode` | Find unused files and exports with Knip. |
+| `yarn validate:manifest` | Validate the web app manifest. |
+| `yarn check:links` | Check links against the running local server. |
 
-Команды описаны в `package.json`. Для локального просмотра используйте `yarn dev`, для развёртывания — конфигурацию Next.js и Docker.
+The [Dockerfile](Dockerfile) packages the standalone Next.js build. For a self-hosted deployment, adapt the domain and TLS paths in [nginx.conf](nginx.conf) and provide the Telegram variables to the application container at runtime.
