@@ -6,6 +6,8 @@ import { useDesktopEffects } from "../useDesktopEffects"
 
 type ShapeProps = { active: boolean }
 
+const SHAPE_FADE_MS = 900
+
 const Shape = ({ active }: ShapeProps) => {
   const desktopEffects = useDesktopEffects()
   const segments = desktopEffects ? 64 : 32
@@ -14,6 +16,12 @@ const Shape = ({ active }: ShapeProps) => {
       frameloop={active ? "always" : "never"}
       dpr={desktopEffects ? [1, 1.5] : 1}
       gl={{ powerPreference: "low-power" }}
+      onCreated={({ gl }) => {
+        gl.domElement.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: SHAPE_FADE_MS,
+          easing: "ease-in-out"
+        })
+      }}
     >
       <ambientLight intensity={1.2} />
       <directionalLight position={[2, 2, 1]} intensity={0.8} />

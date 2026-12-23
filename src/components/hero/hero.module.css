@@ -1,10 +1,22 @@
 /* hero.module.css */
 
 .hero {
+  animation: heroEntrance 850ms ease-out;
+  isolation: isolate;
   display: flex;
   height: 100%;
   overflow: hidden;
   position: relative;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0.15;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .bg {
@@ -569,6 +581,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation-duration: 380ms;
+  }
+
   .heroImage,
   .foamImage {
     animation: none;

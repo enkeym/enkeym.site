@@ -7,7 +7,9 @@ const WHEEL_PX = 12
 const WHEEL_IDLE_MS = 160
 const EDGE_PX = 2
 const EXTRA_PAGE_RATIO = 0.2
-const TRANSITION_MS = 620
+const TRANSITION_MS = 800
+const SHORT_TRANSITION_MS = 380
+const MAX_FRAME_MS = 34
 
 function useSectionScroll() {
   useEffect(() => {
@@ -44,15 +46,14 @@ function useSectionScroll() {
       const nearest = Math.min(...distances)
       const distance = (nearest > height * (1 + EXTRA_PAGE_RATIO) ? height : nearest) * direction
 
-      if (reduced.matches) {
-        window.scrollTo({ top: from + distance, behavior: "instant" })
-        return
-      }
-
-      const began = performance.now()
+      const duration = reduced.matches ? SHORT_TRANSITION_MS : TRANSITION_MS
+      let elapsed = 0
+      let previous: number | undefined
 
       function step(now: number) {
-        const progress = Math.min(1, Math.max(0, (now - began) / TRANSITION_MS))
+        if (previous !== undefined) elapsed += Math.min(now - previous, MAX_FRAME_MS)
+        previous = now
+        const progress = Math.min(1, elapsed / duration)
         const eased = (1 - Math.cos(Math.PI * progress)) / 2
         window.scrollTo({ top: from + distance * eased, behavior: "instant" })
         frame = progress < 1 ? requestAnimationFrame(step) : 0
