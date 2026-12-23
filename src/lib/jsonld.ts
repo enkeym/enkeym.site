@@ -12,7 +12,7 @@ export const portfolioJsonLd = {
     name: "freelance",
     url: siteUrl
   },
-  sameAs: ["https://t.me/enkeym"],
+  sameAs: ["https://t.me/CharlieWaldo"],
   description: "Профессиональный UI/UX дизайнер и fullstack разработчик.",
   knowsAbout: ["Frontend", "React", "Next.js", "Docker", "SEO", "3D", "Canvas"],
   contactPoint: [

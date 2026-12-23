@@ -41,7 +41,7 @@ const followVariants = {
 const platforms = [
   {
     name: "telegram",
-    href: "https://t.me/EdwardCallane"
+    href: "https://t.me/CharlieWaldo"
   }
 ]
 
@@ -109,7 +109,11 @@ const Hero = () => {
           aria-label="Прокрутить к услугам"
         >
           <motion.div
-            animate={animate ? { y: [0, 5], opacity: [0.6, 1, 0.6] } : { y: 0, opacity: 1 }}
+            animate={
+              animate
+                ? { y: [0, 5], opacity: [0.6, 1, 0.6] }
+                : { y: 0, opacity: 1 }
+            }
             transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
           >
             <svg width="100" height="100" viewBox="0 0 24 24" fill="none">

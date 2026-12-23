@@ -49,7 +49,7 @@ export const SEO = {
 
   additionalMetaTags: [
     { name: "author", content: "Nikita (@enkeym)" },
-    { property: "og:see_also", content: "https://t.me/enkeym" }
+    { property: "og:see_also", content: "https://t.me/CharlieWaldo" }
   ],
 
   additionalJsonLd: [portfolioJsonLd, websiteJsonLd, homepageJsonLd]
