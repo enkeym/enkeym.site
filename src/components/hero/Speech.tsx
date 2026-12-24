@@ -1,44 +1,43 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useState } from "react"
 import Image from "next/image"
 import { TypeAnimation } from "react-type-animation"
 import styles from "./hero.module.css"
 
-const Speech = () => {
+const greeting = "Кря! Я помогаю Никите искать ошибки в коде."
+const hint = "Листай вниз — там можно покрутить 3D-модели."
+const pauseMs = 3500
+
+export function Speech() {
+  const [landed, setLanded] = useState(false)
+
   return (
-    <motion.div
-      className={styles.bubbleContainer}
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
-      aria-live="polite"
-    >
-      <div className={styles.bubble}>
-        <TypeAnimation
-          sequence={[
-            1000,
-            "Привет! Я дизайнер интерфейсов и fullstack-разработчик.",
-            2000,
-            "Создаю адаптивные 3D-интерфейсы на React + Canvas.",
-            2000
-          ]}
-          wrapper="span"
-          speed={40}
-          deletionSpeed={60}
-          repeat={Infinity}
+    <div className={styles.bubbleContainer}>
+      <div className={styles.bubble} data-landed={landed}>
+        {landed && (
+          <TypeAnimation
+            sequence={[greeting, pauseMs, hint, pauseMs]}
+            wrapper="span"
+            speed={55}
+            deletionSpeed={85}
+            repeat={Infinity}
+          />
+        )}
+      </div>
+      <div
+        className={styles.flight}
+        onAnimationEnd={() => setLanded(true)}
+      >
+        <Image
+          src="/duck.svg"
+          alt="Резиновая уточка"
+          width={144}
+          height={132}
+          className={styles.duck}
+          loading="eager"
         />
       </div>
-      <Image
-        src="/man.avif"
-        alt="Мой аватар"
-        width={50}
-        height={50}
-        className={styles.bubbleAvatar}
-        loading="lazy"
-      />
-    </motion.div>
+    </div>
   )
 }
-
-export default Speech

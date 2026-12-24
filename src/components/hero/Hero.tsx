@@ -1,15 +1,17 @@
 "use client"
 
-import { useDesktopEffects } from "../useDesktopEffects"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 import { useInView } from "react-intersection-observer"
 import styles from "./hero.module.css"
 
-const Speech = dynamic(() => import("./Speech"), { ssr: false })
-const Shape = dynamic(() => import("./Shape"), { ssr: false })
+import { Shape } from "./Shape"
+
+const Speech = dynamic(() => import("./Speech").then(module => module.Speech), {
+  ssr: false
+})
 
 const awardVariants = {
   initial: { y: 8, opacity: 0.65 },
@@ -46,10 +48,8 @@ const platforms = [
 ]
 
 const Hero = () => {
-  const desktopEffects = useDesktopEffects()
   const { ref, inView } = useInView({ threshold: 0.01 })
-  const reducedMotion = useReducedMotion()
-  const animate = inView && !reducedMotion
+  const animate = inView
 
   const { ref: awardsRef, inView: awardsInView } = useInView({
     triggerOnce: true
@@ -171,7 +171,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {desktopEffects && <Speech />}
+        <Speech />
 
         <motion.div
           ref={certificateRef}
@@ -239,7 +239,7 @@ const Hero = () => {
 
       {/* Canvas, Foam и Персонаж */}
       <div className={styles.bg}>
-        <Shape active={inView} />
+        <Shape />
 
         <div className={styles.foamOverlay}>
           <Image
